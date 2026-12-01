@@ -318,10 +318,14 @@ Any other top-level key is ignored unless you register a section for it
 ```php
 final class BillingConfig extends ConfigSection
 {
+    protected array $secretKeys = ['apiKey'];
+
     public readonly string $provider;
     public readonly int $trialDays;
 
-    public static function fromArray(array $values): static
+    // #[\SensitiveParameter]: an override does not inherit it, and the raw section
+    // would show in a trace *(3.18.1)*.
+    public static function fromArray(#[\SensitiveParameter] array $values): static
     {
         $section = new static($values);
         $section->provider = $section->getString('provider', 'none');
@@ -350,6 +354,13 @@ is secret too): `toArray()` masks them, and *(3.18.1)* a refused value of one
 (`getInt()`, `getFloat()`, `getBool()`, `getString()` given an array) writes
 `[value]` where the message would show it, as in `... field 'apiKey' has invalid
 value [value]: is not an integer.` Before 3.18.1 the message quoted the secret.
+The key matches however it is spelled (`getInt('Billing.api_key')` for a declared
+`billing.api_key`), and `toArray()` also masks a key written flat in the file
+(`api.token: x` for a declared `api.token`). With `api_key: sk_live_x` in the
+section, `$billing->getInt('apiKey')` throws `Configuration section
+'App\BillingConfig' field 'apiKey' has invalid value [value]: is not an integer.`
+`get()` and `getArray()` never refuse, and `ConfigurationException::invalidValue()`
+writes the value you pass it.
 
 A YAML syntax error stops the boot with `Failed to parse configuration file
 [config.yml]: invalid YAML near line 3 (the parser's detail is withheld, since it
