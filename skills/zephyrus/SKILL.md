@@ -354,7 +354,7 @@ is secret too): `toArray()` masks them, and *(3.18.1)* a refused value of one
 (`getInt()`, `getFloat()`, `getBool()`, `getString()` given an array) writes
 `[value]` where the message would show it, as in `... field 'apiKey' has invalid
 value [value]: is not an integer.` Before 3.18.1 the message quoted the secret.
-The key matches however it is spelled (`getInt('Billing.api_key')` for a declared
+A nested or dotted key matches however it is spelled (`getInt('Billing.api_key')` for a declared
 `billing.api_key`), and `toArray()` also masks a key written flat in the file
 (`api.token: x` for a declared `api.token`). With `api_key: sk_live_x` in the
 section, `$billing->getInt('apiKey')` throws `Configuration section
