@@ -344,6 +344,13 @@ integer.`) *(3.17)*, since it does not know its key. Override `protected functio
 sectionName(): string` to return `'billing'`: `mailer:` and `render:` already name
 themselves `'mailer'` and `'render'`, where `v0.16.0` named their classes.
 
+Declare a section's secrets with `protected array $secretKeys = ['apiKey'];`
+(dot-notation, `api_key` and `apiKey` are the same key, a key under a declared one
+is secret too): `toArray()` masks them, and *(3.18.1)* a refused value of one
+(`getInt()`, `getFloat()`, `getBool()`, `getString()` given an array) writes
+`[value]` where the message would show it, as in `... field 'apiKey' has invalid
+value [value]: is not an integer.` Before 3.18.1 the message quoted the secret.
+
 A YAML syntax error stops the boot with `Failed to parse configuration file
 [config.yml]: invalid YAML near line 3 (the parser's detail is withheld, since it
 can quote a secret from the file).` *(3.17)*; `v0.16.0` appended the parser's
