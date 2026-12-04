@@ -24,6 +24,7 @@ Behaviour marked *(3.17)* arrived in `v3.17.0`; the same passage says what
 `v0.16.0` does instead. Behaviour marked *(3.17.1)* arrived in `v3.17.1`; the
 same passage says what `v3.17.0` does instead. Behaviour marked *(3.17.2)*
 arrived in `v3.17.2`; the same passage says what `v3.17.1` does instead.
+Behaviour marked *(3.18.1)* or *(3.19)* arrived in that version.
 The framework's `CHANGELOG.md` lists each change with the fix to make. The
 boot-time error messages name their own fix: when one disagrees with this file,
 follow the message.
@@ -48,7 +49,20 @@ constraint by hand, then read the breaking changes of 3.17.0 in `CHANGELOG.md`,
 each with the change to make. The core is tested on PHP 8.4, 8.5 and 8.6. It requires
 `ext-intl`, `ext-mbstring`, `ext-pdo`, `ext-sodium` and `ext-fileinfo`, and
 brings `latte/latte`, `tracy/tracy`, `symfony/yaml`, `vlucas/phpdotenv` and
-`phpmailer/phpmailer`. PostgreSQL needs `pdo_pgsql`.
+`phpmailer/phpmailer` (`^7.4` since 3.19.0). PostgreSQL needs `pdo_pgsql`.
+
+*(3.19)* Core runs on PHPMailer 7.4. Through `getPhpMailer()`, `getReplyToAddresses()`
+returns a list of `[address, name]` pairs like `getToAddresses()`, and
+`setLanguage()`, `lang()` and `$language` are static (a subclass declares them
+static). Update with `composer update zephyrus-framework/core -W`: without `-W`
+Composer stops, PHPMailer 6.12.0 being locked.
+`MailerException::transportMessage()` now names the cause of a failed connection
+and carries the server's raw reply to a failed authentication.
+
+```text
+in:  $m->replyTo('reply@example.com', 'Reply'); $m->getPhpMailer()->getReplyToAddresses()
+out: [['reply@example.com', 'Reply']]
+```
 
 Where each class lives (the PSR-4 root is `Zephyrus\` under `src/Zephyrus/`):
 
