@@ -24,7 +24,7 @@ Behaviour marked *(3.17)* arrived in `v3.17.0`; the same passage says what
 `v0.16.0` does instead. Behaviour marked *(3.17.1)* arrived in `v3.17.1`; the
 same passage says what `v3.17.0` does instead. Behaviour marked *(3.17.2)*
 arrived in `v3.17.2`; the same passage says what `v3.17.1` does instead.
-Behaviour marked *(3.18.1)* or *(3.19)* arrived in that version.
+Behaviour marked *(3.18.1)*, *(3.19)* or *(3.19.1)* arrived in that version.
 The framework's `CHANGELOG.md` lists each change with the fix to make. The
 boot-time error messages name their own fix: when one disagrees with this file,
 follow the message.
@@ -356,6 +356,10 @@ A section of your own does not refuse unknown keys: a misspelled key there
 silently takes the default. `render:` and `mailer:` do refuse them *(0.15)*
 (`v0.14.1` ignored them: `render: { engin: php }` kept `latte`).
 
+*(3.19.1)* A nested key is read under the spelling of the file: with `API_KEY`
+under `stripe:`, `$billing->get('stripe.API_KEY')` returns the value, where 3.19.0
+returned the default. `get('stripe.apiKey')` still returns `null`.
+
 A section of your own names itself by its class in a type refusal (`Configuration
 section 'App\BillingConfig' field 'trialDays' has invalid value "abc": is not an
 integer.`) *(3.17)*, since it does not know its key. Override `protected function
@@ -368,9 +372,12 @@ is secret too): `toArray()` masks them, and *(3.18.1)* a refused value of one
 (`getInt()`, `getFloat()`, `getBool()`, `getString()` given an array) writes
 `[value]` where the message would show it, as in `... field 'apiKey' has invalid
 value [value]: is not an integer.` Before 3.18.1 the message quoted the secret.
-A nested or dotted key matches however it is spelled (`getInt('Billing.api_key')` for a declared
-`billing.api_key`), and `toArray()` also masks a key written flat in the file
-(`api.token: x` for a declared `api.token`). With `api_key: sk_live_x` in the
+A nested or dotted key matches however it is spelled (`getInt('Billing.api_key')`
+for a declared `billing.api_key`), and `toArray()` also masks a key written flat in
+the file (`api.token: x` for a declared `api.token`). *(3.19.1)* The comparison
+ignores the case and the underscores of each segment, so `API_KEY: x` in the file
+is masked for a declared `apiKey`, which 3.19.0 left visible in `toArray()`. With
+`api_key: sk_live_x` in the
 section, `$billing->getInt('apiKey')` throws `Configuration section
 'App\BillingConfig' field 'apiKey' has invalid value [value]: is not an integer.`
 `get()` and `getArray()` never refuse, and `ConfigurationException::invalidValue()`
