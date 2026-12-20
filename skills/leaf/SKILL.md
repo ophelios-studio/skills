@@ -14,8 +14,9 @@ leaf-core v1.0.1 (`85cf709`), `zephyrus-framework/core` v3.19.1 and the
 `zephyrus-framework/leaf` template v1.0.0 (`96eaa0f`). v1.0.1 changes
 only the embedded dependencies: the traps below are those of v1.0.0,
 checked with that binary and with a Composer project from `composer
-create-project zephyrus-framework/leaf` (stable v1.0.0 of the template,
-leaf-core v1.0.1 and core v3.19.1 resolved from Packagist). `composer show
+create-project zephyrus-framework/leaf` (stable v1.0.0 of the template;
+Packagist resolves leaf-core v1.1.0 and core v3.20.0 under PHP 8.5 or more,
+leaf-core v1.0.1 and core v3.19.1 under PHP 8.4). `composer show
 zephyrus-framework/leaf-core` gives the version a Composer project runs.
 
 **Stable from 1.0.0** (leaf-core, template and CLI share the number): what is
@@ -55,6 +56,10 @@ the binary's.
 | **Composer** (PHP devs) | Full Zephyrus app: `app/Controllers/`, `app/Models/Core/Application.php` (extends `Leaf\Kernel`), `app/Views/`, `bin/build.php`, `bin/router.php`, `public/index.php`, `composer.json` | `composer build` | `composer dev` |
 
 `composer.json` plus `app/` means Composer tier. Otherwise Binary tier.
+
+The Composer tier needs PHP 8.5 from leaf-core v1.1.0 (core `^3.20`); a
+site on PHP 8.4 stays on leaf-core 1.0.x. The Binary tier is unchanged: it
+builds with the PHP 8.4+ of the `PATH`.
 
 **Composer tier details** (starting a project, `leaf eject` and what it
 leaves to do by hand, `Application`, `bin/build.php`, `BuildCommand`,
