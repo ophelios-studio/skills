@@ -16,7 +16,7 @@ composer build --working-dir=my-site
 
 It works as is, with no version argument: Composer installs the latest
 stable template (v1.0.0), and resolves `zephyrus-framework/leaf-core`
-(v1.0.0) and `zephyrus-framework/core` (v3.18.0) from Packagist. The
+(v1.0.1) and `zephyrus-framework/core` (v3.19.1) from Packagist. The
 template's `composer.json` requires leaf-core `^1.0` with the default
 stability, and has no `path` repositories. `composer build` first compiles
 `public/assets/css/tailwind.css` (`@css`, then `php bin/build.php`), which
@@ -30,7 +30,7 @@ project"); see leaf-core's
 [UPGRADE.md](https://github.com/zephyrus-framework/leaf-core/blob/v1.0.0/UPGRADE.md).
 
 From a Binary-tier site, `leaf eject` (one-way; refuses when
-`composer.json` exists unless `--force`). CLI v1.0.0 writes `app/`, `bin/`
+`composer.json` exists unless `--force`). CLI v1.0.1 writes `app/`, `bin/`
 (with `tailwind.sh`), `resources/`, `tailwind.config.js`, `vendor/`,
 `composer.json` (leaf-core `^1.0`) and `composer.lock`, and merges the bundled
 `public/` into yours without overwriting: your `public/assets/css/app.css`,
@@ -41,7 +41,7 @@ also writes two stray files, `.gitkeep` and `.staged`, to delete. It leaves
 `locale/{locale}/general.json` next to yours. The
 `composer.json` has no `path` repositories, so `composer install`, `composer update` and
 `composer build` work as shipped (`composer build` ran on a fresh eject with CLI
-v1.0.0), and `composer dev` serves the pages.
+v1.0.1), and `composer dev` serves the pages.
 
 One thing to do by hand: **`templates/` stops applying** to `composer
 build`, which renders `app/Views/` only. Move each override to the same

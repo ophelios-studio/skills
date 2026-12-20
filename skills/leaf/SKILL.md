@@ -1,6 +1,6 @@
 ---
 name: leaf
-description: 'Use when working in a Zephyrus Leaf project, the static-site generator built on the Zephyrus PHP framework (leaf.ophelios.com). Triggers on a config.yml with a `leaf:` section, `zephyrus-framework/leaf-core` or `zephyrus-framework/leaf`, `Leaf\Kernel`, `BuildCommand`, `StaticSiteBuilder`, `PageDiscovery`, `LeafConfig`, `ContentLoader`, the `leaf init|dev|build|eject` CLI, or either project shape, Binary CLI (content/, templates/, public/, locale/, config.yml, no composer.json) or Composer (app/Controllers, an Application extending Leaf\Kernel, bin/build.php). Covers both tiers, template overrides, custom pages, the build pipeline and post_build hooks, multi-locale output (default locale at root, per-locale content and search index), sitemap, robots, canonical and hreflang, both dev servers and deployment, with verified traps (CLI v1.0.0, which embeds leaf-core v1.0.0 and zephyrus-framework/core v3.18.0): canonical URLs that all point home, a head with no hreflang or og:image, search URLs that already carry the locale prefix, a stale `dist/` that keeps an excluded page in the search index, hooks that run without a shell, and what to move by hand after eject (`templates/` into `app/Views/`).'
+description: 'Use when working in a Zephyrus Leaf project, the static-site generator built on the Zephyrus PHP framework (leaf.ophelios.com). Triggers on a config.yml with a `leaf:` section, `zephyrus-framework/leaf-core` or `zephyrus-framework/leaf`, `Leaf\Kernel`, `BuildCommand`, `StaticSiteBuilder`, `PageDiscovery`, `LeafConfig`, `ContentLoader`, the `leaf init|dev|build|eject` CLI, or either project shape, Binary CLI (content/, templates/, public/, locale/, config.yml, no composer.json) or Composer (app/Controllers, an Application extending Leaf\Kernel, bin/build.php). Covers both tiers, template overrides, custom pages, the build pipeline and post_build hooks, multi-locale output (default locale at root, per-locale content and search index), sitemap, robots, canonical and hreflang, both dev servers and deployment, with verified traps (CLI v1.0.1, which embeds leaf-core v1.0.1 and zephyrus-framework/core v3.19.1): canonical URLs that all point home, a head with no hreflang or og:image, search URLs that already carry the locale prefix, a stale `dist/` that keeps an excluded page in the search index, hooks that run without a shell, and what to move by hand after eject (`templates/` into `app/Views/`).'
 ---
 
 # Zephyrus Leaf
@@ -9,12 +9,13 @@ A static site generator for documentation, landings and blogs: Markdown
 plus Latte templates in, plain HTML in `dist/` out. Every page is rendered
 through a real Zephyrus application, then written to disk.
 
-Verified against the leaf CLI **v1.0.0** (latest release), which embeds
-leaf-core v1.0.0 (`fd0997d`), `zephyrus-framework/core` v3.18.0 and the
-`zephyrus-framework/leaf` template v1.0.0 (`96eaa0f`). Traps below are
+Verified against the leaf CLI **v1.0.1** (latest release), which embeds
+leaf-core v1.0.1 (`85cf709`), `zephyrus-framework/core` v3.19.1 and the
+`zephyrus-framework/leaf` template v1.0.0 (`96eaa0f`). v1.0.1 changes
+only the embedded dependencies: the traps below are those of v1.0.0,
 checked with that binary and with a Composer project from `composer
 create-project zephyrus-framework/leaf` (stable v1.0.0 of the template,
-leaf-core v1.0.0 and core v3.18.0 resolved from Packagist). `composer show
+leaf-core v1.0.1 and core v3.19.1 resolved from Packagist). `composer show
 zephyrus-framework/leaf-core` gives the version a Composer project runs.
 
 **Stable from 1.0.0** (leaf-core, template and CLI share the number): what is
@@ -597,14 +598,14 @@ script of the bundled 404, see Multi-locale). Two proven patterns:
   this way for GitHub Pages):
 
 ```bash
-LEAF_VERSION=v1.0.0
+LEAF_VERSION=v1.0.1
 curl -fsSL "https://github.com/zephyrus-framework/leaf-cli/releases/download/${LEAF_VERSION}/leaf-linux-amd64" -o "$RUNNER_TEMP/leaf"
-echo "06f75047b74bc05f030bc683674d141e95599379a1996a1d55d7ad347b9c5a2b  $RUNNER_TEMP/leaf" | sha256sum --check --strict
+echo "2f3c97f61397506b8cb0cb952e2362b3467a280b5e31cb20dcc9987ae9bd5ca5  $RUNNER_TEMP/leaf" | sha256sum --check --strict
 chmod +x "$RUNNER_TEMP/leaf"
 APP_DEBUG=false "$RUNNER_TEMP/leaf" build
 ```
 
-  The checksum is the v1.0.0 `leaf-linux-amd64` line of the release's
+  The checksum is the v1.0.1 `leaf-linux-amd64` line of the release's
   `checksums.txt`; take the new one when you bump the version.
 
 ## Key rules
