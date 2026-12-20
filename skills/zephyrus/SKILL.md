@@ -1,11 +1,11 @@
 ---
 name: zephyrus
-description: Use when building or changing an app on the Zephyrus PHP 8.4+ framework (Composer package `zephyrus-framework/core`). Triggers on `Zephyrus\` imports, `ApplicationBuilder`, `Configuration::fromYamlFile`, a `config.yml` with `application:`, `session:`, `security:` or `database:` sections, attribute routes (`#[Get]`, `#[Post]`, `#[Middleware]`, `#[RequiresEnv]`), `discoverControllers`, Latte views with `RenderResponses`, `SessionMiddleware`, `CsrfMiddleware`, `MaxBodySizeMiddleware`, `FormValidator`, `Database`/`Broker`/`Entity`, `Mailer`, `Uploader`, `Cryptography`, `ContentSecurityPolicy`, and boot errors such as "is not a known section", "is an unknown key" or "Configuration declares security settings that this application does not enforce as declared". Covers the bootstrap, strict configuration, the boot-time security wiring check, sessions and CSRF, routing rules, error reporting, the PostgreSQL layer and the Broker/Service/Entity convention, with a repro for every gotcha.
+description: Use when building or changing an app on the Zephyrus PHP 8.5+ framework (Composer package `zephyrus-framework/core`). Triggers on `Zephyrus\` imports, `ApplicationBuilder`, `Configuration::fromYamlFile`, a `config.yml` with `application:`, `session:`, `security:` or `database:` sections, attribute routes (`#[Get]`, `#[Post]`, `#[Middleware]`, `#[RequiresEnv]`), `discoverControllers`, Latte views with `RenderResponses`, `SessionMiddleware`, `CsrfMiddleware`, `MaxBodySizeMiddleware`, `FormValidator`, `Database`/`Broker`/`Entity`, `Mailer`, `Uploader`, `Cryptography`, `ContentSecurityPolicy`, and boot errors such as "is not a known section", "is an unknown key" or "Configuration declares security settings that this application does not enforce as declared". Covers the bootstrap, strict configuration, the boot-time security wiring check, sessions and CSRF, routing rules, error reporting, the PostgreSQL layer and the Broker/Service/Entity convention, with a repro for every gotcha.
 ---
 
 # Zephyrus
 
-Zephyrus is a PHP 8.4+ framework: attribute routing, immutable `Request` and
+Zephyrus is a PHP 8.5+ framework: attribute routing, immutable `Request` and
 `Response`, typed YAML configuration that refuses unknown keys, security
 middleware whose wiring is checked at boot, Latte views, and a thin PDO layer
 for PostgreSQL. No ORM, no migrations.
@@ -34,7 +34,7 @@ follow the message.
 ```json
 {
     "require": {
-        "php": "^8.4",
+        "php": "^8.5",
         "zephyrus-framework/core": "^3.17"
     },
     "autoload": { "psr-4": { "App\\": "app/" } }
@@ -46,10 +46,12 @@ stable and follows semver: a minor or patch release stays compatible, and a
 breaking change waits for 4.0, announced first by a deprecation, so `^3.17` takes
 every 3.x. Composer does not move from `^0.16` to `^3.17` on its own: change the
 constraint by hand, then read the breaking changes of 3.17.0 in `CHANGELOG.md`,
-each with the change to make. The core is tested on PHP 8.4, 8.5 and 8.6. It requires
-`ext-intl`, `ext-mbstring`, `ext-pdo`, `ext-sodium` and `ext-fileinfo`, and
-brings `latte/latte`, `tracy/tracy`, `symfony/yaml`, `vlucas/phpdotenv` and
-`phpmailer/phpmailer` (`^7.4` since 3.19.0). PostgreSQL needs `pdo_pgsql`.
+each with the change to make. The core is tested on PHP 8.5 and 8.6, and
+since 3.20.0 it needs PHP 8.5 or later (an app on PHP 8.4 stays on 3.19.x).
+It also needs `ext-intl`, `ext-mbstring`, `ext-pdo`, `ext-sodium` and
+`ext-fileinfo`, and brings `latte/latte`, `tracy/tracy`, `symfony/yaml`,
+`vlucas/phpdotenv` and `phpmailer/phpmailer` (`^7.4` since 3.19.0).
+PostgreSQL needs `pdo_pgsql`.
 
 *(3.19)* Core runs on PHPMailer 7.4. Through `getPhpMailer()`, `getReplyToAddresses()`
 returns a list of `[address, name]` pairs like `getToAddresses()`, and
