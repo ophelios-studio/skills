@@ -24,7 +24,8 @@ Behaviour marked *(3.17)* arrived in `v3.17.0`; the same passage says what
 `v0.16.0` does instead. Behaviour marked *(3.17.1)* arrived in `v3.17.1`; the
 same passage says what `v3.17.0` does instead. Behaviour marked *(3.17.2)*
 arrived in `v3.17.2`; the same passage says what `v3.17.1` does instead.
-Behaviour marked *(3.18.1)*, *(3.19)* or *(3.19.1)* arrived in that version.
+Behaviour marked *(3.18.1)*, *(3.19)*, *(3.19.1)*, *(3.19.2)* or *(3.20.1)* arrived
+in that version.
 The framework's `CHANGELOG.md` lists each change with the fix to make. The
 boot-time error messages name their own fix: when one disagrees with this file,
 follow the message.
@@ -49,7 +50,8 @@ constraint by hand, then read the breaking changes of 3.17.0 in `CHANGELOG.md`,
 each with the change to make. The core is tested on PHP 8.5 and 8.6, and
 since 3.20.0 it needs PHP 8.5 or later (an app on PHP 8.4 stays on 3.19.x).
 It also needs `ext-intl`, `ext-mbstring`, `ext-pdo`, `ext-sodium` and
-`ext-fileinfo`, and brings `latte/latte`, `tracy/tracy`, `symfony/yaml`,
+`ext-fileinfo`, and brings `latte/latte` (`^3.1.11` since 3.20.1 and 3.19.2),
+`tracy/tracy` (`^2.12.3` since 3.20.1 and 3.19.2), `symfony/yaml`,
 `vlucas/phpdotenv` and `phpmailer/phpmailer` (`^7.4` since 3.19.0).
 PostgreSQL needs `pdo_pgsql`.
 
@@ -65,6 +67,12 @@ and carries the server's raw reply to a failed authentication.
 in:  $m->replyTo('reply@example.com', 'Reply'); $m->getPhpMailer()->getReplyToAddresses()
 out: [['reply@example.com', 'Reply']]
 ```
+
+*(3.20.1, 3.19.2)* The Latte and Tracy floors carry security fixes (Latte's
+sandbox escapes matter to an app that renders untrusted templates in the sandbox).
+Update with `composer update zephyrus-framework/core -W`: without `-W`, Composer
+keeps the old core when Latte or Tracy is locked below the new floor, silently if
+the constraint still allows it (`Nothing to modify in lock file`).
 
 Where each class lives (the PSR-4 root is `Zephyrus\` under `src/Zephyrus/`):
 
@@ -1179,6 +1187,14 @@ masking without enabling Tracy (a test, a controlled `dump()`), call
 `Dumper::toText($value, [Dumper::KEYS_TO_HIDE => Debugger::$keysToHide])`. Register your
 own exporter for a config section, closure, array iterator, array object or PHPMailer
 after that call, or it is replaced.
+
+*(3.20.1, 3.19.2)* The Markdown report Tracy writes beside the HTML one in the log
+folder (`exception--….md`, with debug on) is masked too. With Tracy 2.12.0 to
+2.12.2 it showed `Authorization`, the session cookie and `X-API-Key` in clear. Before
+2.12.3, the HTML report also held the raw JSON body, passwords included, and, like
+`exception.log`, the query string. Delete the reports and logs written before the
+upgrade and renew the secrets they hold. A secret in a URL can still appear in a
+report: keep secrets out of URLs, and treat every report as sensitive.
 
 ## Database
 
