@@ -15,8 +15,8 @@ leaf-core v1.0.1 (`85cf709`), `zephyrus-framework/core` v3.19.1 and the
 only the embedded dependencies: the traps below are those of v1.0.0,
 checked with that binary and with a Composer project from `composer
 create-project zephyrus-framework/leaf` (stable v1.0.0 of the template;
-Packagist resolves leaf-core v1.1.0 and core v3.20.0 under PHP 8.5 or more,
-leaf-core v1.0.1 and core v3.19.1 under PHP 8.4). `composer show
+Packagist resolves leaf-core v1.1.0 and core v3.20.1 under PHP 8.5 or more,
+leaf-core v1.0.1 and core v3.19.2 under PHP 8.4). `composer show
 zephyrus-framework/leaf-core` gives the version a Composer project runs.
 
 **Stable from 1.0.0** (leaf-core, template and CLI share the number): what is
