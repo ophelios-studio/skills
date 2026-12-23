@@ -1191,10 +1191,10 @@ after that call, or it is replaced.
 *(3.20.1, 3.19.2)* The Markdown report Tracy writes beside the HTML one in the log
 folder (`exception--….md`, with debug on) is masked too. With Tracy 2.12.0 to
 2.12.2 it showed `Authorization`, the session cookie and `X-API-Key` in clear. Before
-2.12.3, the HTML report also held the raw JSON body, passwords included, and, like
-`exception.log`, the query string. Delete the reports and logs written before the
-upgrade and renew the secrets they hold. A secret in a URL can still appear in a
-report: keep secrets out of URLs, and treat every report as sensitive.
+2.12.3, the HTML report also held the raw JSON body, passwords included. Delete the
+reports and logs written before the upgrade and renew the secrets they hold. A secret
+in a URL can still appear in a report or a log, whatever the version: keep secrets out
+of URLs, and treat both as sensitive.
 
 ## Database
 
