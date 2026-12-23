@@ -24,8 +24,8 @@ Behaviour marked *(3.17)* arrived in `v3.17.0`; the same passage says what
 `v0.16.0` does instead. Behaviour marked *(3.17.1)* arrived in `v3.17.1`; the
 same passage says what `v3.17.0` does instead. Behaviour marked *(3.17.2)*
 arrived in `v3.17.2`; the same passage says what `v3.17.1` does instead.
-Behaviour marked *(3.18.1)*, *(3.19)*, *(3.19.1)*, *(3.19.2)* or *(3.20.1)* arrived
-in that version.
+Behaviour marked *(3.18.1)*, *(3.19)*, *(3.19.1)*, *(3.19.2)*, *(3.19.3)*,
+*(3.20.1)* or *(3.20.2)* arrived in that version.
 The framework's `CHANGELOG.md` lists each change with the fix to make. The
 boot-time error messages name their own fix: when one disagrees with this file,
 follow the message.
@@ -1192,9 +1192,14 @@ after that call, or it is replaced.
 folder (`exception--….md`, with debug on) is masked too. With Tracy 2.12.0 to
 2.12.2 it showed `Authorization`, the session cookie and `X-API-Key` in clear. Before
 2.12.3, the HTML report also held the raw JSON body, passwords included. Delete the
-reports and logs written before the upgrade and renew the secrets they hold. A secret
-in a URL can still appear in a report or a log, whatever the version: keep secrets out
-of URLs, and treat both as sensitive.
+reports and logs written before the upgrade and renew the secrets they hold.
+
+*(3.20.2, 3.19.3)* A secret in the query string or the fragment of the request's URL, or
+in the `Referer` header, is masked in reports and dumps too: a dumped `Request` shows its
+parameters in `query`, masked by name. Still in clear: a secret in the path of a URL, in a
+URL your code holds as a plain string (a redirect's `Location`), or under a parameter name
+the masking does not know (`?code=`), until you add that name to both `keysToHide` lists.
+Keep secrets out of URLs, and treat reports and logs as sensitive.
 
 ## Database
 
