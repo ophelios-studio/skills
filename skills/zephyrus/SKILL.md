@@ -1196,12 +1196,12 @@ folder (`exception--….md`, with debug on) is masked too. With Tracy 2.12.0 to
 reports and logs written before the upgrade and renew the secrets they hold.
 
 *(3.20.2, 3.19.3)* A secret in the query string or the fragment of the request's URL, or
-in a header that carries a URL (`Referer`, `HX-Current-URL`, `X-Original-URL`…), is masked
-in reports and dumps too: a dumped `Request` shows its parameters in `query`, masked by
+in a URL header that `DebugIntegration::SENSITIVE_KEYS` lists (`Referer`, `HX-Current-URL`,
+`X-Original-URL`…), is masked in reports and dumps too: a dumped `Request` shows its parameters in `query`, masked by
 name. Delete the reports written before this upgrade too, and renew the secrets their URLs
 hold. Still in clear: a secret in the path of a URL, in a URL held as a plain string (an
 argument, `$_SERVER` passed as one, a redirect's `Location`), or under a name the masking
-does not know (`?code=`), until you add that name to both `keysToHide` lists. That hides
+does not know (`?code=`, `?signature=`), until you add that name to both `keysToHide` lists. That hides
 every key and property of that name, an exception's `code` included.
 Keep secrets out of URLs, and treat reports and logs as sensitive.
 
