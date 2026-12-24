@@ -1181,7 +1181,8 @@ sections. The Bluescreen masks them too, plus every value except null, bool, int
 under a name matching `SENSITIVE_KEY_PATTERN`, which `isSensitiveKey()` also tests. To hide
 any other name, add it to `Debugger::$keysToHide` (dump and debug bar) and to
 `Debugger::getBlueScreen()->keysToHide` (Bluescreen). The returning form
-`Debugger::dump($value, true)` masks no name; only the exporters apply there. For the same
+`Debugger::dump($value, true)` masks the same names, except with Tracy 2.12.0 or
+earlier, which 3.20.1 and 3.19.2 no longer allow. For the same
 masking without enabling Tracy (a test, a controlled `dump()`), call
 `DebugIntegration::installSecretMasking($sessionName)` *(0.17)*, then
 `Dumper::toText($value, [Dumper::KEYS_TO_HIDE => Debugger::$keysToHide])`. Register your
@@ -1195,10 +1196,13 @@ folder (`exception--….md`, with debug on) is masked too. With Tracy 2.12.0 to
 reports and logs written before the upgrade and renew the secrets they hold.
 
 *(3.20.2, 3.19.3)* A secret in the query string or the fragment of the request's URL, or
-in the `Referer` header, is masked in reports and dumps too: a dumped `Request` shows its
-parameters in `query`, masked by name. Still in clear: a secret in the path of a URL, in a
-URL your code holds as a plain string (a redirect's `Location`), or under a parameter name
-the masking does not know (`?code=`), until you add that name to both `keysToHide` lists.
+in a header that carries a URL (`Referer`, `HX-Current-URL`, `X-Original-URL`…), is masked
+in reports and dumps too: a dumped `Request` shows its parameters in `query`, masked by
+name. Delete the reports written before this upgrade too, and renew the secrets their URLs
+hold. Still in clear: a secret in the path of a URL, in a URL held as a plain string (an
+argument, `$_SERVER` passed as one, a redirect's `Location`), or under a name the masking
+does not know (`?code=`), until you add that name to both `keysToHide` lists. That hides
+every key and property of that name, an exception's `code` included.
 Keep secrets out of URLs, and treat reports and logs as sensitive.
 
 ## Database
