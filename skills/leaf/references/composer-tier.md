@@ -16,8 +16,8 @@ composer build --working-dir=my-site
 
 It works as is, with no version argument: Composer installs the latest
 stable template (v1.0.0), and resolves `zephyrus-framework/leaf-core`
-and `zephyrus-framework/core` from Packagist: v1.1.0 and v3.20.1 under
-PHP 8.5 or more, v1.0.1 and v3.19.2 under PHP 8.4 (leaf-core 1.1.0
+and `zephyrus-framework/core` from Packagist: v1.1.1 and v3.20.2 under
+PHP 8.5 or more, v1.0.1 and v3.19.3 under PHP 8.4 (leaf-core 1.1.0
 requires PHP `^8.5`). The
 template's `composer.json` requires leaf-core `^1.0` with the default
 stability, and has no `path` repositories. `composer build` first compiles
